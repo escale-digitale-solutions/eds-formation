@@ -1,0 +1,306 @@
+[
+  {
+    "name": "ChatGPT",
+    "file": "chatgpt.png",
+    "origin": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png"
+  },
+  {
+    "name": "Claude",
+    "file": "claude.png",
+    "origin": "https://claude.com/icon.png"
+  },
+  {
+    "name": "Gemini",
+    "file": "gemini.png",
+    "origin": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png"
+  },
+  {
+    "name": "Perplexity",
+    "file": "perplexity.png",
+    "origin": "https://www.perplexity.ai/favicon.png"
+  },
+  {
+    "name": "Mistral",
+    "file": "mistral.png",
+    "origin": "https://mistral.ai/images/logos/logo-mistral.svg"
+  },
+  {
+    "name": "Grok",
+    "file": "grok.png",
+    "origin": "https://grok.com/images/android-chrome-192x192.png"
+  },
+  {
+    "name": "DeepSeek",
+    "file": "deepseek.png",
+    "origin": "https://www.deepseek.com/favicon.ico"
+  },
+  {
+    "name": "Copilot",
+    "file": "copilot.png",
+    "origin": "https://res.cdn.office.net/officehub/images/content/images/unauth-copilotcom/favicon-copilot-brand-refresh-23392c1f66.ico"
+  },
+  {
+    "name": "Midjourney",
+    "file": "midjourney.png",
+    "origin": "https://www.midjourney.com/public/apple-touch-icon.png"
+  },
+  {
+    "name": "Runway",
+    "file": "runway.png",
+    "origin": "https://runway.com/icon.png?icon.35ps9bmugbe1e.png"
+  },
+  {
+    "name": "ElevenLabs",
+    "file": "elevenlabs.png",
+    "origin": "https://elevenlabs.io/apple-icon.png?6592732ab34b1d42"
+  },
+  {
+    "name": "Suno",
+    "file": "suno.png",
+    "origin": "https://cdn-o.suno.com/favicon-192x192.png"
+  },
+  {
+    "name": "NotebookLM",
+    "file": "notebooklm.png",
+    "origin": "https://notebook.google/_/static/branding/v6/light_mode/favicon/favicon.svg"
+  },
+  {
+    "name": "Cursor",
+    "file": "cursor.png",
+    "origin": "https://cursor.com/marketing-static/icon-192x192-light.png"
+  },
+  {
+    "name": "Canva",
+    "file": "canva.png",
+    "origin": "https://static.canva.com/domain-assets/canva/static/images/android-192x192-2.png"
+  },
+  {
+    "name": "Lovable",
+    "file": "lovable.png",
+    "origin": "https://lovable.dev/favicon-192x192.png"
+  },
+  {
+    "name": "HeyGen",
+    "file": "heygen.png",
+    "origin": "https://www.heygen.com/favicon.ico?favicon.2m321y0geyyfh.ico"
+  },
+  {
+    "name": "Adobe Firefly",
+    "file": "adobe-firefly.png",
+    "origin": "https://firefly.adobe.com/releases/37980b1648cc315bd19bcf83c932c41fe1d18a81/assets/fi_touch_icon_80-CYMZMllL.png"
+  },
+  {
+    "name": "n8n",
+    "file": "n8n.png",
+    "origin": "https://guidelines.n8n.design/downloads/logo/lockup/n8n-logo-black-accent.svg"
+  },
+  {
+    "name": "Make",
+    "file": "make.png",
+    "origin": "https://cdn.prod.website-files.com/6a294495bc84130c6dd0c4fd/6a7b944121e8a94aaf6ca04f_favicon-32x32.png"
+  },
+  {
+    "name": "Nod",
+    "file": "nod.png",
+    "origin": "https://nod.n8n.io/docs/nod-touch-icon.png",
+    "page": "https://nod.n8n.io/"
+  },
+  {
+    "name": "Kling AI",
+    "file": "kling-ai.png",
+    "origin": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-homepage-aio/logo-180x180.png",
+    "page": "https://kling.ai/"
+  },
+  {
+    "name": "Replit",
+    "file": "replit.png",
+    "origin": "https://replit.com/public/icons/favicon-prompt-192-rebrand.png",
+    "page": "https://replit.com"
+  },
+  {
+    "name": "Manus",
+    "file": "manus.png",
+    "origin": "https://manus.im/icon.png?icon.1k-e-nyr3k65n.png",
+    "page": "https://manus.im"
+  },
+  {
+    "name": "Hugging Face",
+    "file": "hugging-face.png",
+    "origin": "https://huggingface.co/front/assets/huggingface_logo-noborder.svg",
+    "page": "https://huggingface.co"
+  },
+  {
+    "name": "Gamma",
+    "file": "gamma.png",
+    "origin": "https://static.gamma.app/favicons/favicon_light.svg",
+    "page": "https://gamma.app"
+  },
+  {
+    "name": "Poe",
+    "file": "poe.png",
+    "origin": "https://psc2.cf2.poecdn.net/assets/apple-touch-icon.png",
+    "page": "https://poe.com/login?redirect_url=%2F"
+  },
+  {
+    "name": "Ideogram",
+    "file": "ideogram.png",
+    "origin": "https://ideogram.ai/favicon.png?v=new-brand-20261020",
+    "page": "https://ideogram.ai"
+  },
+  {
+    "name": "Pika",
+    "file": "pika.png",
+    "origin": "https://pika.art/apple-icon.png?apple-icon.1pc-f1mhs57mu.png",
+    "page": "https://pika.art"
+  },
+  {
+    "name": "Luma",
+    "file": "luma.png",
+    "origin": "https://lumalabs.ai/favicons/favicon-black.ico",
+    "page": "https://lumalabs.ai"
+  },
+  {
+    "name": "Krea",
+    "file": "krea.png",
+    "origin": "https://www.krea.ai/favicon/favicon-64.png",
+    "page": "https://www.krea.ai"
+  },
+  {
+    "name": "Leonardo.Ai",
+    "file": "leonardo-ai.png",
+    "origin": "https://leonardo.ai/images/leonardo_favicon.png",
+    "page": "https://leonardo.ai"
+  },
+  {
+    "name": "Descript",
+    "file": "descript.png",
+    "origin": "https://static-cdn.descript.com/web/icons/favicon-96x96.png",
+    "page": "https://www.descript.com"
+  },
+  {
+    "name": "Granola",
+    "file": "granola.png",
+    "origin": "https://www.granola.ai/favicon/favicon-96x96.png",
+    "page": "https://www.granola.ai"
+  },
+  {
+    "name": "Photoroom",
+    "file": "photoroom.png",
+    "origin": "https://www.photoroom.com/favicons/apple-touch-icon.png",
+    "page": "https://www.photoroom.com"
+  },
+  {
+    "name": "Jasper",
+    "file": "jasper.png",
+    "origin": "https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/681e121b52f97ed0b2098aab_Favicon.png",
+    "page": "https://www.jasper.ai"
+  },
+  {
+    "name": "OpenRouter",
+    "file": "openrouter.png",
+    "origin": "https://openrouter.ai/favicon/glyph.png",
+    "page": "https://openrouter.ai"
+  },
+  {
+    "name": "Qwen",
+    "file": "qwen.png",
+    "origin": "https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png",
+    "page": "https://qwen.ai"
+  },
+  {
+    "name": "v0",
+    "file": "v0.png",
+    "origin": "https://v0.app/assets/apple-icon.png",
+    "page": "https://v0.app"
+  },
+  {
+    "name": "Synthesia",
+    "file": "synthesia.png",
+    "origin": "https://cdn.prod.website-files.com/65e89895c5a4b8d764c0d710/664f0f482fa5a4d527d892bc_Favicon-Web-Security%201.png",
+    "page": "https://www.synthesia.io"
+  },
+  {
+    "name": "Dify",
+    "file": "dify.png",
+    "origin": "https://dify.ai/favicon.svg",
+    "page": "https://dify.ai"
+  },
+  {
+    "name": "fal",
+    "file": "fal.png",
+    "origin": "https://cdn.prod.website-files.com/6a72ef21c470312422dea9b3/6adae13a22ee576600bb0fcf_fal-icon-favicon.png",
+    "page": "https://fal.ai"
+  },
+  {
+    "name": "Replicate",
+    "file": "replicate.png",
+    "origin": "https://static.replicateassets.com/fe/f515dbec1576c6e88f37269da331708cba8aac28/favicon-CKiqAkf2.png",
+    "page": "https://replicate.com"
+  },
+  {
+    "name": "Bolt",
+    "file": "bolt.png",
+    "origin": "https://bolt.new/static/favicon-192x192.png",
+    "page": "https://bolt.new"
+  },
+  {
+    "name": "Black Forest Labs",
+    "file": "black-forest-labs.png",
+    "origin": "https://bfl.ai/icon1.png?5747da94009b2627",
+    "page": "https://bfl.ai"
+  },
+  {
+    "name": "Ollama",
+    "file": "ollama.png",
+    "origin": "https://ollama.com/public/icon-64x64.png",
+    "page": "https://ollama.com"
+  },
+  {
+    "name": "Otter.ai",
+    "file": "otter-ai.png",
+    "origin": "https://cdn.prod.website-files.com/618e9316785b3582a5178502/618e94bcbca88b51e2ad81f7_favicon.png",
+    "page": "https://otter.ai"
+  },
+  {
+    "name": "Fireflies.ai",
+    "file": "fireflies-ai.png",
+    "origin": "https://fireflies.ai/apple-icon.png?apple-icon.0zim7nfg3coaw.png",
+    "page": "https://fireflies.ai"
+  },
+  {
+    "name": "DeepL",
+    "file": "deepl.png",
+    "origin": "https://www.deepl.com/apple-icon?ed95cb9948e32ca1",
+    "page": "https://www.deepl.com/en"
+  },
+  {
+    "name": "Wispr Flow",
+    "file": "wispr-flow.png",
+    "origin": "https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/6a8406645defe8dfdb19c7f3_flow-favicon.png",
+    "page": "https://wisprflow.ai"
+  },
+  {
+    "name": "Cohere",
+    "file": "cohere.png",
+    "origin": "https://cohere.com/apple-touch-icon.png",
+    "page": "https://cohere.com"
+  },
+  {
+    "name": "Google AI Studio",
+    "file": "google-ai-studio.png",
+    "origin": "https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-32dp/logo_ai_studio_color_1x_web_32dp.png",
+    "page": "https://aistudio.google.com/welcome"
+  },
+  {
+    "name": "Genspark",
+    "file": "genspark.png",
+    "origin": "https://www.genspark.ai/apple-touch-icon.png",
+    "page": "https://www.genspark.ai"
+  },
+  {
+    "name": "Hailuo AI",
+    "file": "hailuo-ai.png",
+    "origin": "https://cdn.hailuoai.video/open-hailuo-video-web/public_assets/favicon.png",
+    "page": "https://hailuoai.video"
+  }
+]

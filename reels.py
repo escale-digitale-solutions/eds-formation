@@ -22,16 +22,6 @@ def client_logo(client):
 def viewport(id, label, items):
     return f'<div class="reel-window" id="{id}" tabindex="0" role="region" aria-label="{label} — défilement horizontal"><div class="reel-track"><div class="reel-group" role="list">{items}</div></div></div>'
 
-def ai_band():
-    brands=read_data('ai-brands.json')
-    if not brands:return ''
-    lanes=[]
-    middle=(len(brands)+1)//2
-    for index,(group,direction) in enumerate(((brands[:middle],'right'),(brands[middle:],'left')),1):
-        cards=''.join(f'<div class="ai-plinth" data-brand="{escape(b["slug"],quote=True)}" role="listitem"><div class="ai-plinth-face"><img src="/assets/brands/{escape(b["file"],quote=True)}" alt="{escape(b["name"],quote=True)}" width="150" height="60" loading="lazy" decoding="async"></div><span class="ai-plinth-name">{escape(b["name"])}</span></div>' for b in group)
-        lanes.append(f'<div class="ai-lane reel" data-reel data-speed="20" data-direction="{direction}">{viewport(f"ai-reel-{index}",f"Les outils IA — ligne {index}",cards)}</div>')
-    return f'''<section class="ai-gallery" aria-labelledby="ai-heading"><div class="container reel-heading"><h2 id="ai-heading">Des outils pour votre métier.</h2><div class="reel-heading-side"><p>Une sélection selon vos besoins.</p></div></div><div class="ai-lanes">{''.join(lanes)}</div><div class="container"><p class="reel-footnote">Outils présentés selon vos besoins, sans lien de partenariat avec EDS.</p></div></section>'''
-
 def clients_band():
     data=read_data('social-proof.json')
     clients=data.get('clients',[]) if isinstance(data,dict) else []
@@ -40,15 +30,32 @@ def clients_band():
     return f'''<section class="client-section reel" data-reel data-speed="26" aria-labelledby="clients-heading"><div class="container client-layout"><div class="client-intro"><h2 id="clients-heading">Ils ont fait appel à EDS.</h2></div>{viewport('clients-reel','Les organisations accompagnées par EDS',cards)}</div></section>'''
 
 def testimonials_band():
-    data=read_data('social-proof.json')
-    reviews=data.get('testimonials',[]) if isinstance(data,dict) else []
-    if not reviews:return ''
-    cards=[]
-    for index,r in enumerate(reviews):
-        name=r['name'];company=r['company'];quote=r['quote']
-        initials=''.join(w[0] for w in name.replace('.','').split()[:2])
-        company_html = escape(company)
-        if r.get('source_kind') == 'Avis Google' and r.get('source_url'):
-            company_html = f'<a href="{escape(r["source_url"], quote=True)}" target="_blank" rel="noopener noreferrer">{escape(company)} <span aria-hidden="true">↗</span></a>'
-        cards.append(f'''<figure class="review-card" role="listitem"><blockquote><p>{escape(quote)}</p></blockquote><figcaption><span class="review-avatar" aria-hidden="true">{escape(initials)}</span><span><strong>{escape(name)}</strong><span class="review-company">{company_html}</span></span></figcaption></figure>''')
-    return f'''<section class="review-section reel" id="temoignages" data-reel data-speed="13" aria-labelledby="review-heading"><div class="container reel-heading"><h2 id="review-heading">Après la formation, leurs mots.</h2><div class="reel-heading-side"><p>Les retours des participants.</p></div></div>{viewport('reviews-reel','Les témoignages de participants',''.join(cards))}</section>'''
+    reviews = read_data('social-proof.json').get('testimonials', [])
+    if not reviews:
+        return ''
+    stories = []
+    for review in reviews:
+        attribution = escape(review['company'])
+        if review.get('source_kind') == 'Avis Google' and review.get('source_url'):
+            url = escape(review['source_url'], quote=True)
+            attribution = f'<a href="{url}" target="_blank" rel="noopener noreferrer">{attribution} <span aria-hidden="true">↗</span></a>'
+        stories.append(f'''
+          <figure class="reader-quote">
+            <blockquote><p>{escape(review['quote'])}</p></blockquote>
+            <figcaption><strong>{escape(review['name'])}</strong><span>{attribution}</span></figcaption>
+          </figure>''')
+    marks = ''.join('<i></i>' for _ in stories)
+    arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+    return f'''
+    <section id="temoignages" class="voices container" aria-labelledby="review-heading">
+      <div class="voices-panel">
+        <h2 id="review-heading">Après la formation,<br><span>leurs mots.</span></h2>
+        <div class="reader-pages" id="avis-participants">{''.join(stories)}</div>
+        <div class="reader-controls" hidden>
+          <button type="button" data-step="-1" aria-controls="avis-participants" aria-label="Avis précédent">{arrow}</button>
+          <span class="reader-marks" aria-hidden="true">{marks}</span>
+          <button type="button" data-step="1" aria-controls="avis-participants" aria-label="Avis suivant">{arrow}</button>
+        </div>
+        <span class="reader-status" role="status" aria-atomic="true"></span>
+      </div>
+    </section>'''

@@ -1,0 +1,139 @@
+/* A stationary reading area; all four stories remain in the page without JS. */
+.voices {
+  padding-block: clamp(24px, 3.8vw, 52px) clamp(10px, 1.8vw, 24px);
+}
+.voices-panel {
+  position: relative;
+  display: grid;
+  grid-template: "title pages" auto "controls pages" auto / minmax(205px,.7fr) minmax(0,1.55fr);
+  column-gap: clamp(26px,4.2vw,68px);
+  align-content: center;
+  padding: clamp(26px,3.8vw,52px);
+  background: linear-gradient(115deg,#e9f1eb 0%,#f2f6f2 54%,#f8faf8 100%);
+  border: 1px solid #d5e1da;
+  border-radius: 24px;
+}
+.voices h2 {
+  grid-area: title;
+  align-self: end;
+  margin: 0;
+  font-size: clamp(26px,2.7vw,39px);
+  line-height: 1.09;
+}
+.voices h2 span { color: #356459; }
+.reader-pages {
+  grid-area: pages;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  padding-inline-start: clamp(24px,3.5vw,50px);
+  border-inline-start: 1px solid #bdcfc4;
+}
+.reader-quote { margin: 0; min-width: 0; padding-block: 4px; }
+.reader-quote + .reader-quote { margin-top: 20px; }
+.reader-quote blockquote, .reader-quote p { margin: 0; }
+.reader-quote blockquote p {
+  font: 500 clamp(18px,1.55vw,23px)/1.52 var(--font);
+  color: #11383b;
+  letter-spacing: -.025em;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.reader-quote figcaption {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  padding-inline-start: 30px;
+  margin-top: clamp(13px,1.5vw,21px);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #48635e;
+}
+.reader-quote figcaption::before {
+  content: "";
+  position: absolute;
+  inset: .72em auto auto 0;
+  width: 18px; height: 2px;
+  background: #ad761d;
+}
+.reader-quote figcaption strong { font-size: 15px; color: var(--ink); }
+.reader-quote figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.reader-controls {
+  grid-area: controls;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.reader-controls[hidden] { display: none; }
+.reader-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  border: 1px solid #aebfb5;
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.reader-controls button:focus-visible, .reader-quote a:focus-visible {
+  outline: 2px solid #236659; outline-offset: 3px;
+}
+@media (hover: hover) {
+  .reader-controls button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+}
+.reader-controls svg { width: 17px; height: 17px; }
+.reader-controls [data-step="-1"] svg { transform: rotate(180deg); }
+.reader-marks { display: flex; gap: 4px; align-items: center; }
+.reader-marks i { width: 6px; height: 4px; background: #a4b9af; border-radius: 3px; transition: width .3s ease, background .3s; }
+.reader-marks i.is-current { width: 17px; background: #365f53; }
+.voices-ready .reader-pages { isolation: isolate; touch-action: pan-y pinch-zoom; }
+.voices-ready .reader-quote {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .27s ease, visibility 0s linear .27s;
+}
+.voices-ready .reader-quote.is-current {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
+  transition-delay: .16s,0s;
+  animation: settle-quote .52s cubic-bezier(.15,.65,.25,1) both;
+}
+@keyframes settle-quote { from { transform: translateX(var(--reader-shift,10px)); } to { transform: translateX(0); } }
+.reader-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .voices-panel {
+    grid-template: "title" auto "pages" auto "controls" auto / minmax(0,1fr);
+    gap: 0;
+    padding: 22px clamp(18px,5vw,32px) 18px;
+    border-radius: 19px;
+  }
+  .voices h2 { font-size: clamp(24px,5.5vw,29px); }
+  .voices h2 br { display: none; }
+  .voices h2 span::before { content: " "; }
+  .reader-pages { padding: 16px 0 0; margin-top: 15px; border: 0; border-top: 1px solid #cad9ce; }
+  .reader-quote blockquote p { font-size: 17px; line-height: 1.5; }
+  .reader-controls { justify-content: flex-end; margin-top: 9px; }
+  .reader-quote figcaption { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voices-ready .reader-quote, .voices-ready .reader-quote.is-current,
+  .reader-marks i, .reader-controls button { animation: none; transition: none; }
+}
+
+/* The offer heading fits its own column, including on narrow tablets. */
+.choice-section .choice-intro { container-type: inline-size; }
+.choice-section .choice-intro h2 {
+  grid-column: 1 / -1;
+  font-size: clamp(26px, 10.3cqi, 44px);
+  margin-bottom: 0;
+}

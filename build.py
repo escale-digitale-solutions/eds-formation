@@ -10,7 +10,7 @@ from guide import GUIDE, GUIDE_SLUG
 from seo import head as seo_head, page_url
 from legacy import write_redirects
 from pages_extra import PAGES
-from reels import ai_band, clients_band, testimonials_band
+from reels import clients_band, testimonials_band
 from editorial import choices
 from training import formations_page
 from news import NEWS_URL, news_home
@@ -31,13 +31,14 @@ def icon(name):
 def cta():
     return f'''<section class="cta-section container cta-compact" data-contact-section><div class="cta-panel cta-conversation reveal"><span class="cta-avatar" aria-hidden="true"><img src="/assets/florian-portrait.webp" alt="" width="512" height="512" loading="lazy"></span><div class="cta-conversation-copy"><h2>Votre premier pas commence par un échange.</h2><p>30 minutes avec Florian · Gratuit, sans engagement.</p></div><a class="button" href="{CAL}" target="_blank" rel="noopener noreferrer">Échanger avec Florian {ARROW}</a></div></section>'''
 
+swarm_names = ', '.join(escape(entry['name']) for entry in json.loads((ROOT/'content/swarm/sources.json').read_text()))
+
 home=f'''
 <section class="hero"><div class="container"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">Formation IA & automatisation · Issoudun, Centre-Val de Loire</p><h1>L’IA au service<br>de votre<br><span class="serif">vrai métier.</span></h1><p class="lead">Formez vos équipes. Simplifiez vos tâches.<br>Des formations en intelligence artificielle et un accompagnement concret, avec Florian Rousseau, à Issoudun et dans vos locaux en Centre-Val de Loire.</p><div class="actions"><a class="button" href="/a-propos/#contact">Parlons de votre projet {ARROW}</a><a class="text-link" href="/formations/">Explorer les formations {EXT}</a></div><p class="hero-note">Premier échange offert · 30 minutes · Sans engagement</p><a class="hero-human" href="/a-propos/"><span><strong>Florian Rousseau, votre interlocuteur.</strong><span class="dot">●</span> À Issoudun. Et dans vos locaux.</span></a></div>
-<div class="hero-stage" aria-label="Illustration en relief : des documents et des outils au service de votre métier"><div class="stage-ground"></div><div class="stage-model" aria-hidden="true"><div class="sculpture"><div class="frame-back"></div><div class="frame-rib"></div><div class="frame-core"><div class="inner-paper"><div class="paper-kicker">VOTRE QUOTIDIEN <span>↗</span></div><div class="paper-title">Du temps.<br>Pour l’essentiel.</div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-bars"><i></i><i></i><i></i><i></i><i></i></div><div class="paper-caption">COMPRENDRE → PRATIQUER → AVANCER</div></div></div><div class="amber-orbit"></div></div></div><div class="stage-badge badge-bottom"><span class="badge-icon amber">↗</span><span>Une IA utile.<strong>Vous gardez la main.</strong></span></div><span class="stage-caption">LES OUTILS ÉVOLUENT. VOTRE EXPERTISE RESTE.</span></div></div><div class="hero-scroll"><a href="#vos-besoins" class="scroll-down"><span aria-hidden="true">↓</span> FAITES DÉFILER, VOUS ÊTES AU BON ENDROIT</a><span>ESCALE DIGITALE SOLUTIONS · DEPUIS 2024</span></div></div></section>
+<figure class="swarm-stage" id="essaim-ia" aria-label="Une sphère de 54 logos d’outils IA en rotation."><img src="/assets/essaim/affiche.webp?v=21" width="500" height="474" alt="Les logos de ChatGPT, Claude, Gemini et d’autres outils IA forment une sphère traversée par un fin anneau doré."><canvas width="500" height="474" aria-hidden="true"></canvas><figcaption class="swarm-description">Outils représentés : {swarm_names}. Faites tourner la sphère avec les flèches du clavier.</figcaption></figure></div><div class="hero-scroll"><a href="#vos-besoins" class="scroll-down"><span aria-hidden="true">↓</span> Découvrir les deux offres</a></div></div></section>
 {clients_band()}
 {choices()}
 <section class="tool-section container"><div class="section-head reveal"><div><p class="eyebrow">Moins de jargon. Plus de concret.</p><h2>Ce que l’IA peut changer.<br>Dans une vraie journée.</h2></div><p>Des outils bien choisis, au service de situations que vous connaissez déjà.</p></div><div class="tool-interaction reveal"><div class="tool-display"><div class="tool-document"><header><span>EXEMPLE D’USAGE</span><span>EDS / 01</span></header><h3 id="demo-title">La réunion est finie.<br>La suite est claire.</h3><div id="demo-rows"><div class="demo-row"><span>✓</span> Les décisions sont regroupées.</div><div class="demo-row"><span>✓</span> Les actions sont identifiées.</div><div class="demo-row"><span>✓</span> L’équipe valide la synthèse.</div></div><div class="demo-stamp">VOTRE REGARD RESTE ESSENTIEL</div></div></div><div class="tool-text"><div class="tool-tabs" role="tablist" aria-label="Choisir un exemple métier"><button role="tab" aria-selected="true" aria-controls="tool-panel" id="tab-ecrire" data-demo="ecrire">Rédiger</button><button role="tab" aria-selected="false" aria-controls="tool-panel" id="tab-organiser" data-demo="organiser" tabindex="-1">Organiser</button><button role="tab" aria-selected="false" aria-controls="tool-panel" id="tab-automatiser" data-demo="automatiser" tabindex="-1">Automatiser</button></div><div role="tabpanel" id="tool-panel" aria-labelledby="tab-ecrire" tabindex="0"><h3 id="tool-title">Passez des notes brutes<br>au compte rendu utile.</h3><p id="tool-description">L’IA prépare une synthèse structurée à partir de vos notes. Vous vérifiez les faits, précisez les décisions et partagez un document clair.</p></div><a class="text-link" href="/accompagnement/">Et dans mon entreprise ? {ARROW}</a></div></div><p class="tool-disclaimer">Exemples illustratifs. Votre validation reste essentielle.</p></section>
-{ai_band()}
 {news_home()}
 {testimonials_band()}
 {cta()}
@@ -52,7 +53,7 @@ def layout(data,slug):
     if slug in ('accompagnement', 'a-propos'):
         page_css += '<link rel="stylesheet" href="/assets/pages.css?v=8">'
     if slug == '':
-        page_css += '<link rel="stylesheet" href="/assets/compact-rails.css?v=8">'
+        page_css += '<link rel="stylesheet" href="/assets/home-voices.css"><script defer src="/assets/home-voices.js"></script><link rel="stylesheet" href="/assets/essaim.css?v=21"><script type="module" src="/assets/essaim/player.mjs?v=21"></script>'
     links=''.join(f'<a href="/{s}/"'+(' aria-current="page"' if data['active']==s else '')+f'>{escape(n)}</a>' for s,n in NAV)
     extra_head=seo_head(data,slug,ORIGIN)
     page_css += '<link rel="stylesheet" href="/assets/seo.css?v=10">'
