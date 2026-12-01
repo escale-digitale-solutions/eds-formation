@@ -11,7 +11,7 @@
     const height = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${height > 0 ? Math.min(1, scrollY / height) : 0})`;
     const showSticky = innerWidth <= 700 && innerHeight > 500 && scrollY > 520
-      && location.pathname.replace(/\/$/,'') !== '/contact'
+      && location.pathname.replace(/\/$/,'') !== '/a-propos'
       && !document.body.classList.contains('menu-open') && !stickyBlockers.size
       && !document.activeElement?.matches('input,textarea,select');
     sticky.classList.toggle('visible', showSticky);
@@ -87,27 +87,23 @@
     if(focus)tab.focus();
   }
   tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;if(e.key==='Home')next=0;if(e.key==='End')next=tabs.length-1;if(next!==undefined){e.preventDefault();selectTab(tabs[next],true);}});});
-  const form=document.getElementById('contact-form');
-  if(form){
-    const fields = Object.fromEntries(['name','company','email','need','message'].map(key => [key, form.elements.namedItem(key)]));
-
-    const params=new URLSearchParams(location.search),need=params.get('besoin');
-    if([...fields.need.options].some(o=>o.value===need))fields.need.value=need;
-    const programs={responsable:'IA responsable',metier:'IA métier',communication:'IA communication','vibe-coding':'Vibe coding',performance:'Vibe coding'};
-    if(programs[params.get('programme')])fields.message.value=`Bonjour Florian, je souhaite échanger au sujet de la formation ${programs[params.get('programme')]}.`;
-    let message='';
-    form.addEventListener('submit',e=>{
-      e.preventDefault();if(!form.reportValidity())return;
-      const name=fields.name.value.trim(),company=fields.company.value.trim(),email=fields.email.value.trim();
-      message=`Bonjour Florian,\n\n${fields.message.value.trim()}\n\nMon besoin : ${fields.need.selectedOptions[0].textContent}\n\n${name}${company?'\n'+company:''}\n${email}`;
-      const href=`mailto:escale.digitale.solutions@gmail.com?subject=${encodeURIComponent('Échange EDS — '+fields.need.selectedOptions[0].textContent)}&body=${encodeURIComponent(message)}`;
-      const link=document.getElementById('email-link');link.href=href;
-      const feedback=document.getElementById('form-feedback');feedback.hidden=false;link.click();
-    });
-    form.querySelector('button[type="submit"]').disabled=false;
-    document.getElementById('copy-message').addEventListener('click',async e=>{
-      try{await navigator.clipboard.writeText(message);e.target.textContent='Message copié ✓';}
-      catch{const area=document.createElement('textarea');area.value=message;area.setAttribute('aria-label','Message à copier');document.getElementById('form-feedback').append(area);area.focus();area.select();e.target.textContent='Sélectionnez puis copiez le texte';}
-    });
+  const directEmail = document.querySelector('#contact .contact-route-mail');
+  if (directEmail) {
+    const params = new URLSearchParams(location.search);
+    const programmes = new Map([
+      ['responsable', 'Formation IA responsable'],
+      ['metier', 'Formation IA métier'],
+      ['communication', 'Formation IA communication'],
+      ['vibe-coding', 'Formation Vibe coding'],
+      ['performance', 'Formation Vibe coding']
+    ]);
+    const requests = new Map([
+      ['formation', 'Formation IA'],
+      ['automatisation', 'Accompagnement et automatisation'],
+      ['responsable', 'Formation IA responsable']
+    ]);
+    const programme = params.get('programme');
+    const subject = programme ? programmes.get(programme) : requests.get(params.get('besoin'));
+    if (subject) directEmail.href += '?subject=' + encodeURIComponent('Échange EDS : ' + subject);
   }
 })();
