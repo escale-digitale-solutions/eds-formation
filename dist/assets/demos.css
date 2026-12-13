@@ -1,0 +1,194 @@
+/* Each demo is sized to its host column. The stacked panels keep the reading
+   position stable even when the new example has fewer lines than the last. */
+.xd-demo {
+  --xd-ink:#0b2b30; --xd-sage:#476759; --xd-rule:#d6e1d9; --xd-sun:#ffb52e;
+  color:var(--xd-ink);
+  font:400 1.0625rem/1.53 "Hanken Grotesk",sans-serif;
+  container-type:inline-size;
+  isolation:isolate;
+}
+.xd-demo :where(*, *::before, *::after) { box-sizing:border-box }
+.xd-demo :is(p, dl, dt, dd, fieldset, legend, label) { margin:0; padding:0; line-height:inherit }
+.xd-demo button { appearance:none; border:0; font:inherit; color:inherit; cursor:pointer; padding:0; margin:0; background:none }
+.xd-demo :is(button:focus-visible, .xd-panel:focus-visible) { outline:3px solid #aa6700; outline-offset:3px }
+.xd-demo .xd-panel:focus-visible { outline-offset:-4px; border-radius:14px }
+.xd-demo .xd-icon { flex:none; width:1.28em; height:1.28em; display:block }
+.xd-demo .xd-kicker { font:500 .75rem/1.4 "IBM Plex Mono",monospace; text-transform:uppercase; letter-spacing:.075em; color:var(--xd-sage) }
+.xd-demo .xd-heading { display:block; font:655 clamp(1.48rem,2.5cqi,1.98rem)/1.17 "Manrope",sans-serif; letter-spacing:-.043em; text-wrap:balance }
+.xd-demo .xd-tabs { display:flex }
+.xd-demo .xd-tab { display:flex; align-items:center; gap:9px; font-size:1rem; font-weight:650; line-height:1.28; min-height:45px }
+.xd-demo .xd-symbol { display:grid; place-items:center; flex:none }
+.xd-demo .xd-panel { min-width:0; display:grid; grid-area:1/1; position:relative }
+.xd-demo .xd-panel[hidden] { visibility:hidden; pointer-events:none; display:grid }
+.xd-demo .xd-panels { display:grid; min-width:0; position:relative; grid-template-columns:minmax(0,1fr) }
+.xd-demo mark { color:inherit; padding:0 .09em; background:linear-gradient(transparent 46%,#ffda88 46% 92%,transparent 92%) no-repeat left center; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+.xd-demo .xd-plan > div { display:grid; grid-template-columns:6.25em minmax(0,1fr); gap:8px; padding:6px 0 }
+.xd-demo .xd-plan > div+div { border-top:1px solid var(--xd-rule) }
+.xd-demo .xd-plan dt { color:var(--xd-sage); font-weight:660 }
+.xd-demo .xd-live { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+
+/* Home — Compare the source and result without needing to turn over a card. */
+.xd-work { border:1px solid var(--xd-rule); border-radius:22px; background:white }
+.xd-work .xd-work-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 3.4cqi 15px 18px; border-bottom:1px solid var(--xd-rule) }
+.xd-work .xd-tabs { gap:4px }
+.xd-work .xd-tab { justify-content:center; padding:11px clamp(13px,1.85cqi,24px); border-radius:10px; transition:background .18s,color .18s }
+.xd-work .xd-tab:hover { background:#edf3ee }
+.xd-work .xd-tab[aria-selected=true] { color:#fff; background:var(--xd-ink) }
+.xd-work .xd-tab[aria-selected=true] .xd-symbol { color:#ffd587 }
+.xd-work .xd-panel { grid-template-columns:46% 54% }
+.xd-work .xd-board {
+  background:radial-gradient(#668b7f2b .8px,transparent 1px) center/16px 16px,linear-gradient(140deg,#f3f8f6,#e2eee7);
+  display:grid; place-items:center; padding:clamp(34px,4.2cqi,56px) clamp(36px,4.2cqi,56px); border-bottom-left-radius:21px;
+}
+.xd-work .xd-paper {
+  transform:rotate(-3deg); position:relative; width:min(100%,372px); padding:25px 24px 24px;
+  background:#fff; border:1px solid #d5e0da; border-radius:10px;
+  box-shadow:0 12px 26px -10px #12302727, 4px 5px 0 -1px #fff, 4px 5px 0 #d5dfd9;
+}
+.xd-work .xd-paper::before,.xd-work .xd-paper::after {
+  content:""; position:absolute; border:2px solid #799a91; border-radius:9px; right:22px; top:-11px;
+  width:12px; height:36px; transform:rotate(11deg);
+}
+.xd-work .xd-paper::after { width:6px; height:26px; border-width:0 1.6px 1.6px 0; top:-7px; right:24px }
+.xd-work .xd-paper .xd-kicker { display:block; padding:0 18px 12px 0; border-bottom:1px solid var(--xd-rule); margin-bottom:12px }
+.xd-work .xd-notes { font-size:clamp(1rem,1.58cqi,1.17rem); line-height:1.72; letter-spacing:-.011em }
+.xd-work .xd-notes span { display:block }
+.xd-work .xd-transfer {
+  position:absolute; top:50%; left:46%; translate:-50% -50%; width:52px; height:52px;
+  display:grid; place-items:center; border-radius:50%; background:var(--xd-ink); color:#ffcb6b;
+  box-shadow:0 0 0 6px #ffffff90,0 6px 12px #11292224;
+}
+.xd-work .xd-transfer svg { width:25px; height:25px }
+.xd-work .xd-out { display:flex; flex-direction:column; justify-content:center; padding:clamp(28px,3.8cqi,52px) clamp(24px,4.4cqi,59px) clamp(28px,3.8cqi,52px) clamp(45px,5.75cqi,76px) }
+.xd-work .xd-heading { margin-top:7px }
+.xd-work .xd-detail { margin-top:15px; font-size:clamp(1rem,1.65cqi,1.235rem); line-height:1.53; color:#2e494b; letter-spacing:-.01em }
+.xd-work .xd-detail b { color:var(--xd-ink) }
+.xd-work .xd-owner { font-size:1rem; margin-top:21px; padding-top:16px; border-top:1px solid var(--xd-rule); display:flex; align-items:center; gap:10px; color:#345849; font-weight:600 }
+.xd-work .xd-event { display:flex; gap:14px; align-items:center; margin:6px 0 }
+.xd-work .xd-event > span { flex:none; width:48px; height:48px; border-radius:12px; background:#e9f2ec; display:grid; place-items:center; color:var(--xd-sage) }
+@container (max-width:760px) {
+  .xd-work .xd-work-head { padding:9px }
+  .xd-work .xd-work-head .xd-kicker { display:none }
+  .xd-work .xd-tabs { width:100%; justify-content:space-between; gap:0 }
+  .xd-work .xd-tab { flex:auto; padding:8px 5px; font-size:.9375rem; gap:6px }
+  .xd-work .xd-panel { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto }
+  .xd-work .xd-board { padding:28px 20px 34px; border-radius:0 }
+  .xd-work .xd-paper { width:min(100%,435px); transform:rotate(-1.8deg); padding:16px 18px }
+  .xd-work .xd-paper .xd-kicker { margin-bottom:8px; padding-bottom:8px }
+  .xd-work .xd-notes { line-height:1.47 }
+  .xd-work .xd-transfer { position:relative; place-self:start center; left:auto; top:auto; grid-column:1; grid-row:2; translate:0 -50%; width:40px; height:40px }
+  .xd-work .xd-transfer svg { width:21px; height:21px }
+  .xd-work .xd-out { grid-row:2; grid-column:1; align-self:stretch; justify-content:flex-start; padding:32px clamp(18px,5cqi,33px) 21px }
+  .xd-work .xd-owner { margin-top:15px; padding-top:12px; font-size:.9375rem }
+  .xd-work .xd-heading { margin-top:3px }
+  .xd-work .xd-detail { margin-top:8px }
+}
+@container (max-width:420px) {
+  .xd-work .xd-tab .xd-symbol { display:none }
+  .xd-work .xd-tab { padding:9px 3px; font-size:.875rem }
+  .xd-work .xd-work-head { padding:7px }
+}
+@container (max-width:315px) {
+  .xd-work .xd-paper { padding:14px 12px }
+  .xd-work .xd-board { padding-inline:12px }
+  .xd-work .xd-tab { padding:9px 2px; font-size:.83333rem }
+  .xd-work .xd-out { padding-inline:14px }
+  .xd-demo .xd-plan > div { grid-template-columns:5.25em minmax(0,1fr); gap:6px }
+  .xd-work .xd-event > span { display:none }
+}
+
+/* Accompagnement — a message moves through a short, hands-on workflow. */
+.xd-mail {
+  --xd-node:46px; --xd-gap:17px;
+  display:grid; grid-template-columns:42% 58%; align-items:center; padding:clamp(24px,5vw,71px);
+  border-radius:22px; background:radial-gradient(ellipse at 87% 90%,#34625c 0%,transparent 60%),var(--xd-ink);
+}
+.xd-mail .xd-flow { position:relative; padding-right:20px; color:white }
+.xd-mail .xd-kicker { display:block; color:#ffcf74; margin-bottom:26px; text-wrap:balance }
+.xd-mail .xd-tabs { flex-direction:column; gap:var(--xd-gap) }
+.xd-mail .xd-tab { text-align:left; gap:18px; position:relative; font-size:clamp(1.05rem,2.1cqi,1.39rem); letter-spacing:-.022em; color:#c7dad6; font-weight:550; border-radius:6px; align-self:flex-start; transition:color .22s }
+.xd-mail .xd-tab:focus-visible { outline-color:var(--xd-sun) }
+.xd-mail .xd-tab .xd-icon { width:21px; height:21px }
+.xd-mail .xd-short { display:none }
+.xd-mail .xd-symbol { position:relative; width:var(--xd-node); height:var(--xd-node); border:1px solid #6c938e; border-radius:50%; transition:background .23s,color .23s, border-color .23s }
+.xd-mail .xd-tab:not(:last-child) .xd-symbol::after {
+  content:""; position:absolute; left:50%; top:calc(100% + 1px); width:1px; height:var(--xd-gap);
+  background:#65857e;
+}
+.xd-mail .xd-tab:hover,.xd-mail .xd-tab[aria-selected=true] { color:white }
+.xd-mail .xd-tab:hover .xd-symbol { border-color:#cfe2d7 }
+.xd-mail .xd-tab.xd-past .xd-symbol { background:#2c5354; color:#fff; border-color:#62847d }
+.xd-mail .xd-tab.xd-past .xd-symbol::after { background:#ffcb6b }
+.xd-mail .xd-tab[aria-selected=true] .xd-symbol { color:var(--xd-ink); background:var(--xd-sun); border-color:var(--xd-sun); box-shadow:0 0 0 5px #ffcb6b14 }
+.xd-mail .xd-limits { display:block; font-size:.9375rem; color:#cee1d9; margin-top:26px }
+.xd-mail .xd-panels { background:white; border-radius:17px; box-shadow:0 14px 38px #03191833 }
+.xd-mail .xd-panel { grid-template-columns:minmax(0,1fr) }
+.xd-mail .xd-message { display:flex; flex-direction:column; align-items:flex-start; width:100%; min-width:0; grid-area:1/1; padding:clamp(24px,3.5cqi,46px) }
+.xd-mail .xd-message+.xd-message,.xd-mail.xd-finished .xd-message:has(+.xd-message) { visibility:hidden }
+.xd-mail.xd-finished .xd-panel:not([hidden]) .xd-message+.xd-message { visibility:visible }
+.xd-mail .xd-heading { margin-bottom:19px; font-size:clamp(1.45rem,2.45cqi,1.875rem) }
+.xd-mail .xd-sender { display:flex; align-items:center; gap:10px; margin-bottom:13px; font-weight:670 }
+.xd-mail .xd-sender span { display:grid; place-items:center; height:32px; width:32px; border-radius:50%; background:#dbebe1; color:#264f46 }
+.xd-mail .xd-body { margin:0 0 24px; width:100%; color:#274447; font-size:clamp(1rem,1.72cqi,1.12rem) }
+.xd-mail .xd-body p+p { margin-top:10px }
+.xd-mail .xd-body .xd-callout { margin-top:13px; font-weight:640; color:var(--xd-sage) }
+.xd-mail .xd-body .xd-callout::before { content:""; display:inline-block; width:8px; height:8px; background:var(--xd-sun); margin:0 9px 1px 0 }
+.xd-mail .xd-action {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  max-width:100%; padding:11px 20px; min-height:46px; border-radius:9px; background:var(--xd-ink);
+  color:white; font-size:1rem; font-weight:650; margin-top:auto; line-height:1.28; transition:background .2s,transform .2s;
+}
+.xd-mail .xd-action:hover { background:#245458; transform:translateY(-1px) }
+.xd-mail .xd-validate { color:var(--xd-ink); background:var(--xd-sun) }
+.xd-mail .xd-validate:hover { background:#ffc75a }
+.xd-mail .xd-hours { border:0; display:flex; gap:8px; margin-bottom:15px; min-width:0 }
+.xd-mail .xd-hours legend { margin-bottom:10px; font-weight:600 }
+.xd-mail .xd-hours label { position:relative; cursor:pointer; font:inherit }
+.xd-mail .xd-hours input { position:absolute; width:1px; height:1px; padding:0; margin:0; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+.xd-mail .xd-hours label span { min-height:44px; display:grid; place-items:center; padding:6px 15px; border-radius:8px; border:1px solid #879e95; font-size:1rem; font-weight:650 }
+.xd-mail .xd-hours input:checked+span { color:white; background:var(--xd-ink); border-color:var(--xd-ink) }
+.xd-mail .xd-hours input:focus-visible+span { outline:3px solid #aa6700; outline-offset:2px }
+.xd-mail .xd-done { width:50px; height:50px; display:grid; place-items:center; margin-bottom:16px; border-radius:50%; color:white; background:var(--xd-sage) }
+.xd-mail .xd-done svg { width:28px; height:28px; stroke-width:2.1 }
+@container (max-width:720px) {
+  .xd-mail .xd-flow { grid-column:1/-1; display:contents }
+  .xd-mail .xd-kicker { grid-column:1/-1; margin:0 0 18px; text-align:center }
+  .xd-mail .xd-tabs {
+    --xd-node:40px;
+    grid-column:1/-1; flex-direction:row; justify-content:space-between; gap:0; margin:0 -6px 20px; color:#c7dad6
+  }
+  .xd-mail .xd-tab { flex:1; flex-direction:column; align-items:center; gap:8px; font-size:.875rem; line-height:1.2; text-align:center; min-width:0 }
+  .xd-mail .xd-label { display:none }
+  .xd-mail .xd-short { display:block }
+  .xd-mail .xd-tab:not(:last-child) .xd-symbol::after { top:50%; height:1px; left:calc(100% + 1px); width:calc(25cqi + 3px - var(--xd-node)) }
+  .xd-mail .xd-limits { grid-column:1/-1; grid-row:4; margin:14px 0 0; text-align:center }
+  .xd-mail .xd-panels { grid-column:1/-1 }
+  .xd-mail .xd-action { width:100% }
+  .xd-mail .xd-message { padding:clamp(18px,5.8cqi,28px) }
+  .xd-mail .xd-heading { margin-bottom:15px }
+  .xd-mail .xd-body { margin-bottom:18px }
+  .xd-mail .xd-hours label span { padding-inline:12px }
+}
+@media (max-width:560px) {
+  .xd-mail { padding:21px 14px 15px; border-radius:18px }
+}
+@container (max-width:289px) {
+  .xd-mail .xd-tab { font-size:.8rem }
+  .xd-mail .xd-message { padding:17px 14px }
+  .xd-mail .xd-action { padding-inline:6px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .xd-work .xd-is-changing .xd-notes mark { animation:xd-emphasis .36s ease-out both }
+  .xd-work .xd-is-changing .xd-transfer svg { animation:xd-twinkle .54s ease-in-out both }
+  .xd-work .xd-is-changing .xd-out { animation:xd-appear .4s .12s cubic-bezier(.2,.72,.28,1) both }
+  .xd-mail .xd-is-changing .xd-body { animation:xd-appear .32s ease-out both }
+  .xd-mail.xd-finished .xd-done { animation:xd-check .38s cubic-bezier(.15,.83,.33,1.32) both }
+}
+@keyframes xd-appear { from { opacity:.15; transform:translateY(7px) } to { opacity:1; transform:none } }
+@keyframes xd-emphasis { from { background-size:0 100% } to { background-size:100% 100% } }
+@keyframes xd-twinkle { 45% { transform:scale(1.16) rotate(25deg) } }
+@keyframes xd-check { from { opacity:0; transform:scale(.75) } to { opacity:1; transform:scale(1) } }
+@media (prefers-reduced-motion:reduce) {
+  .xd-demo * { transition:none !important; animation:none !important }
+  .xd-mail .xd-action:hover { transform:none }
+}

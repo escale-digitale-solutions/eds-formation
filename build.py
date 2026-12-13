@@ -9,6 +9,7 @@ from course_pages import course_pages
 from guide import GUIDE, GUIDE_SLUG
 from seo import head as seo_head, page_url
 from legacy import write_redirects
+from presentation import render
 from pages_extra import PAGES
 from reels import clients_band, testimonials_band
 from editorial import choices
@@ -73,9 +74,9 @@ for slug,data in PAGES.items():
     html=layout(data,slug).replace('<summary>Voir le programme<span aria-hidden="true">+</span>','<summary>Voir le programme').replace('<summary>Ce que vous emportez<span aria-hidden="true">+</span>','<summary>Ce que vous emportez')
     html=html.replace('<span aria-hidden="true">+</span></summary>','</summary>')
     html=re.sub(r'<img\b(?![^>]*\bdecoding=)', '<img decoding="async"', html)
-    (dest/'index.html').write_text(html)
+    (dest/'index.html').write_text(render(html, slug))
 error={'title':'Page introuvable · EDS','description':'Retrouvez les formations et l’accompagnement EDS.','active':'','body':'<section class="error-page"><p class="eyebrow" style="justify-content:center">Cette escale n’existe pas</p><h1>Reprenons le bon chemin.</h1><p>Cette page a peut-être changé d’adresse.</p><a href="/" class="button">Revenir à l’accueil →</a></section>'}
-(DIST/'404.html').write_text(layout(error,'404'))
+(DIST/'404.html').write_text(render(layout(error,'404'),'404'))
 (DIST/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{ORIGIN}/{s+"/" if s else ""}</loc></url>' for s in PAGES if s!='audit')+'</urlset>')
 (DIST/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
 # A factual navigation aid, not a ranking mechanism or instructions to assistants.

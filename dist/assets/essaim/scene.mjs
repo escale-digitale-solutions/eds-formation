@@ -1,124 +1,156 @@
-// The same projection and depth ordering are used in the live artwork and its still.
-export const WIDTH = 500;
-export const HEIGHT = 474;
-const CX = 250, CY = 226, RADIUS = 179, CAMERA = 595, TAU = Math.PI * 2;
-const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
-
-function camera(yaw, pitch, roll) {
-  const cy = Math.cos(yaw), sy = Math.sin(yaw);
-  const cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const cr = Math.cos(roll), sr = Math.sin(roll);
-  return ([x, y, z], radius = RADIUS) => {
-    const horizontal = cy*x + sy*z, back = cy*z - sy*x;
-    const vertical = cp*y - sp*back, depth = cp*back + sp*y;
-    const magnification = CAMERA / (CAMERA - depth*radius);
-    return {
-      x: CX + (cr*horizontal - sr*vertical)*radius*magnification,
-      y: CY - (sr*horizontal + cr*vertical)*radius*magnification,
-      z: depth*radius/RADIUS, side: horizontal, slope: vertical, magnification
-    };
+// Orthogonal axes in model space, perspective projection in canvas space.
+export const WIDTH = 500, HEIGHT = 474;
+const CX = 250, CY = 230, R = 185, F = 680, TAU = Math.PI * 2;
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+function ease(x) {
+  const t = clamp(x);
+  return t*t*(3-2*t);
+}
+function lens(yaw, pitch, roll) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch),
+        sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
+  return ([x,y,z]) => {
+    const right = cy*x + sy*z, ahead = cy*z - sy*x;
+    const up = cp*y - sp*ahead, dz = cp*ahead + sp*y;
+    const zoom = F/(F - R*dz), dx = cr*right - sr*up, dy = sr*right + cr*up;
+    const r = (11.2+15.8*((dz+1)/2)**1.4)*zoom;
+    return {x:CX + dx*R*zoom, y:CY - dy*R*zoom, z:dz, r,
+            turn:right*.12, stretch:1-.19*Math.abs(right)**1.8};
   };
 }
 
-function dot(ctx, x, y, radius, color) {
-  ctx.fillStyle = color;
-  ctx.beginPath(); ctx.arc(x, y, radius, 0, TAU); ctx.fill();
-}
-
-// A narrow, curved ribbon of champagne metal and its reflected edge.
-// Subdivide it in depth so an approaching logo can travel across the ribbon.
-function orbitSegments(phase, yaw, pitch) {
-  const project = camera(0, 0, .35 + .07*Math.sin(phase + yaw*.3));
-  const tilt = .38 + .08*Math.sin(phase*.7 + pitch);
-  const plane = Math.sqrt(1-tilt*tilt);
-  const point = (angle, radius) => project(
-    [Math.cos(angle), Math.sin(angle)*tilt, Math.sin(angle)*plane], radius
-  );
-  const segments = [];
-  for (let i=0; i<128; i++) {
-    const a=TAU*i/128, b=TAU*(i+1)/128, mid=(a+b)*.5;
-    const start=point(a,209), end=point(b,209);
-    const innerStart=point(a,206.9), innerEnd=point(b,206.9);
-    const light=(1+Math.cos(mid*2.7-phase*.5))*.5;
-    const front=(1+Math.sin(mid))*.5;
-    const color='rgba('+Math.round(149+65*light)+','+Math.round(123+50*light)+','+Math.round(74+29*light)+','+(.32+.44*front)+')';
-    segments.push({kind:'arc',z:(start.z+end.z)*.5,start,end,innerStart,innerEnd,color});
-  }
-  // Two small reflections move along the ribbon as it precesses.
-  for (let i=0; i<2; i++) {
-    const a=phase*(i?-.72:.92)+i*3.1+.78;
-    segments.push({...point(a,208),kind:'glint',large:i===0});
-  }
-  return segments;
-}
-
-function drawArc(ctx, arc) {
-  const {start,end,innerStart,innerEnd}=arc;
-  ctx.fillStyle=arc.color;
-  ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);
-  ctx.lineTo(innerEnd.x,innerEnd.y);ctx.lineTo(innerStart.x,innerStart.y);ctx.closePath();ctx.fill();
-  ctx.strokeStyle=arc.color;ctx.lineWidth=.55;
-  ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);ctx.stroke();
-}
-
-function drawFilaments(ctx,project,phase) {
-  // Broken meridians leave negative space between the marks.
-  for (let arc=0; arc<3; arc++) {
-    const angle=.45+arc*1.03, ca=Math.cos(angle), sa=Math.sin(angle);
-    for(let i=0;i<80;i++) {
-      const t=TAU*(i/80), wave=Math.sin(t+phase*.18+arc*.8);
-      if(wave<-.26)continue;
-      const sample=a=>project([Math.cos(a)*ca,Math.sin(a),Math.cos(a)*sa],RADIUS*.975);
-      const p=sample(t),q=sample(t+TAU/80);
-      const alpha=(.045+.15*(1-Math.abs(p.z)))*Math.min(1,(wave+.26)*2);
-      ctx.strokeStyle='rgba(56,112,107,'+alpha+')';ctx.lineWidth=.65;
-      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+// A small shift near the silhouette helps neighbouring tiles clear one another.
+// Marks further back fade smoothly under the ones in front during crossings.
+function separate(tiles) {
+  for (let pass=0; pass<3; pass++) {
+    for (let i=1; i<tiles.length; i++) {
+      const a=tiles[i];
+      for (let j=0; j<i; j++) {
+        const b=tiles[j], dz=a.z-b.z;
+        if (dz>.65) continue;
+        const dx=a.x-b.x, dy=a.y-b.y, span=a.r+b.r+5, d2=dx*dx+dy*dy;
+        if (d2>=span*span) continue;
+        const d=Math.sqrt(d2);
+        const push=(span-d)*.45*ease((.65-dz)/.33)*ease(d/(span*.86))/(d+.01);
+        a.x+=dx*push; a.y+=dy*push;
+        b.x-=dx*push; b.y-=dy*push;
+      }
     }
   }
+  for (let i=tiles.length-1;i>=0;i--) {
+    const p=tiles[i];
+    let room=1;
+    for (let j=i+1;j<tiles.length;j++) {
+      const q=tiles[j], dx=p.x-q.x, dy=p.y-q.y;
+      const span=p.r+q.r+6, d2=dx*dx+dy*dy;
+      if(d2>=span*span)continue;
+      const roomHere=ease((Math.sqrt(d2)-span+12)/12);
+      room=Math.min(room, 1-(1-roomHere)*q.exposure);
+    }
+    p.exposure=room;
+    p.r*=.86+.14*room;
+    p.alpha=room*(.38+.62*ease((p.z+.95)/1.52));
+  }
 }
 
-function drawLabel(ctx, label, p) {
-  ctx.font='600 13px Arial, sans-serif';
-  const w=ctx.measureText(label).width+18, x=clamp(p.x-w/2,4,WIDTH-w-4);
-  const y=clamp(p.y+p.r+4,7,HEIGHT-25);
-  ctx.fillStyle='#11353a';ctx.beginPath();ctx.roundRect(x,y,w,23,11);ctx.fill();
-  ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(label,x+w/2,y+16);ctx.textAlign='start';
+function spark(ctx,x,y,r) {
+  ctx.fillStyle='rgba(233,169,63,.18)';
+  ctx.beginPath();ctx.arc(x,y,r+2,0,TAU);ctx.fill();
+  ctx.fillStyle='#D99227';
+  ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+  ctx.fillStyle='#fff9e8';
+  ctx.beginPath();ctx.arc(x-r*.28,y-r*.3,r*.47,0,TAU);ctx.fill();
 }
 
-export function paint(ctx, model, atlas, time, yawOffset=0, pitchOffset=0, focus=null) {
+function orbit(ctx, phase, pitch, yaw) {
+  ctx.save();
+  ctx.translate(CX, CY+1);
+  ctx.rotate(-.403-.043*Math.sin(phase+yaw*.22));
+  const minor=76+15*Math.sin(phase+pitch), major=243;
+  const metal=ctx.createLinearGradient(-major,0,major,0);
+  for(const [x,c] of [[0,'#e1a237'],[.15,'#f3c878'],[.34,'#c2862a'],[.52,'#f6d69d'],[.71,'#cd8d2b'],[.86,'#fac876'],[1,'#bf832b']])metal.addColorStop(x,c);
+  ctx.strokeStyle=metal;
+  ctx.lineWidth=1.94;
+  ctx.globalAlpha=.92;
+  ctx.beginPath();ctx.ellipse(0,0,major,minor,0,0,Math.PI);ctx.stroke();
+  ctx.globalAlpha=.6;
+  ctx.lineWidth=1.45;
+  ctx.beginPath();ctx.ellipse(0,0,major,minor,0,Math.PI,TAU);ctx.stroke();
+  ctx.globalAlpha=1;
+  for (let i=0;i<2;i++){
+    const a=phase*(i?1:-1)+i*2.7+.28;
+    spark(ctx,major*Math.cos(a),minor*Math.sin(a), i?2.45:3.2);
+  }
+  ctx.restore();
+}
+
+function paths(ctx,phase) {
+  ctx.save();ctx.translate(CX,CY);
+  ctx.lineWidth=.9;
+  for (let i=0; i<3; i++){
+    const angle=.76+i*1.03+.23*Math.sin(phase+i*.3);
+    ctx.strokeStyle='rgba(43,114,104,.16)';
+    ctx.beginPath();
+    ctx.ellipse(0,0,191,100+32*Math.sin(phase+i),angle,.64+i,4.76+i);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function label(ctx,name,p,scale) {
+  ctx.save();
+  const h=23*scale;
+  ctx.font='600 '+13*scale+'px "Hanken Grotesk",sans-serif';
+  const w=ctx.measureText(name).width+18*scale;
+  const x=clamp(p.x-w/2,4,WIDTH-w-4);
+  const below=p.y+p.r+4;
+  const y=below+h>HEIGHT-4 ? p.y-p.r-4-h : below;
+  ctx.fillStyle='#0b2b30';
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(x,y,w,h,h/2);
+  else ctx.rect(x,y,w,h);
+  ctx.fill();
+  ctx.fillStyle='white';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(name,x+w/2,y+h/2+.5);ctx.restore();
+}
+
+export function paint(ctx, model, atlas, time, yaw=0, pitch=0, focus=null, labelScale=1) {
   ctx.clearRect(0,0,WIDTH,HEIGHT);
   const phase=time*TAU/35;
-  const project=camera(phase+yawOffset,.12+.30*Math.sin(phase)+pitchOffset,-.13+.045*Math.sin(phase));
-  drawFilaments(ctx,project,phase);
-  const layers=orbitSegments(phase,yawOffset,pitchOffset);
-  for (let i=0;i<model.points.length;i++) {
-    const p=project(model.points[i],RADIUS*(1+.013*Math.sin(phase*2+i*1.73)));
-    layers.push({...p,kind:'logo',id:model.tiles[i]});
-  }
-  layers.sort((a,b)=>a.z-b.z);
+  const project=lens(phase+yaw,.12+.30*Math.sin(phase)+pitch,.11+.045*Math.sin(phase));
+  const tiles=model.points.map((point,i)=>({...project(point),id:model.tiles[i]}));
+  tiles.sort((a,b)=>a.z-b.z);
+  separate(tiles);
+  paths(ctx,phase);
+  const w=atlas.width/8;
   const hits=[];
-  for(const p of layers) {
-    if(p.kind==='arc'){drawArc(ctx,p);continue;}
-    if(p.kind==='glint'){
-      const r=p.large?2.45:1.55;
-      dot(ctx,p.x,p.y,r+1.6,'rgba(215,166,64,.18)');
-      dot(ctx,p.x,p.y,r,'#c89b48');dot(ctx,p.x-.3,p.y-.5,r*.46,'#fff3c9');
-      continue;
+  let ring=false;
+  // One reusable gradient per frame for the shadow of each visible badge.
+  const shadow=ctx.createRadialGradient(0,.24,.52,0,.24,1.56);
+  shadow.addColorStop(0,'rgba(9,43,48,.16)');
+  shadow.addColorStop(.46,'rgba(15,62,54,.068)');
+  shadow.addColorStop(1,'rgba(9,43,48,0)');
+  for (const p of tiles) {
+    if(!ring&&p.z>=-.58) {
+      orbit(ctx,phase,pitch,yaw); ring=true;
     }
-    const depth=clamp((p.z+1)*.5,0,1);
-    const size=(24+23*depth)*p.magnification;
-    const width=size*(1-.27*Math.abs(p.side)**1.4);
+    if (p.alpha<.025)continue;
     ctx.save();ctx.translate(p.x,p.y);
-    ctx.rotate(p.side*(.12+.05*Math.sin(phase+p.id))-.035*p.slope);
-    ctx.globalAlpha=.34+.66*depth**.86;
-    const sx=(p.id%8)*128, sy=Math.floor(p.id/8)*128;
-    ctx.drawImage(atlas,sx,sy,128,128,-width/2,-size/2,width,size);
+    const r=p.r*(p.id===focus?1.09:1);
+    ctx.scale(r,r);
+    ctx.globalAlpha=p.id===focus ? 1 : p.alpha;
+    ctx.rotate(p.turn);ctx.scale(p.stretch,1);
+    if(p.z>-.35) {
+      ctx.fillStyle=shadow;ctx.fillRect(-1.6,-1.2,3.2,3.2);
+    }
+    const sx=(p.id%8)*w, sy=Math.floor(p.id/8)*w;
+    ctx.drawImage(atlas,sx,sy,w,w,-1,-1,2,2);
     ctx.restore();
-    hits.push({id:p.id,x:p.x,y:p.y,r:size*.5,z:p.z});
+    if(p.alpha>=.22) hits.push(p);
   }
   if(focus!==null) {
     const selected=hits.find(item=>item.id===focus);
-    if(selected)drawLabel(ctx,model.names[focus],selected);
+    if(selected)label(ctx,model.names[focus],selected,labelScale);
   }
   return hits;
 }
