@@ -18,6 +18,11 @@
 
     const speed = Math.max(1, Number(reel.dataset.speed) || 28);
     // Increasing scrollLeft moves the artwork left; the second row travels right.
+    let rhythm = .56;
+    const hero = document.querySelector('.swarm-stage');
+    if(hero && window.IntersectionObserver) new IntersectionObserver(([entry])=>{
+      rhythm = entry.isIntersecting ? .56 : 1;
+    },{threshold:.1}).observe(hero);
     const direction = reel.dataset.direction === 'right' ? -1 : 1;
     let cycle = 0, base = 0, position = 0, frame = 0, last = 0;
     let measureFrame = 0, resumeTimer = 0, manualUntil = 0;
@@ -44,7 +49,7 @@
       frame = 0;
       if (!shouldRun()) { last = 0; return; }
       if (last) {
-        const delta = speed * Math.min(now - last, 40) / 1000 * direction;
+        const delta = speed * rhythm * Math.min(now - last, 40) / 1000 * direction;
         writePosition(centered(position + delta));
       }
       last = now;
