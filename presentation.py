@@ -47,7 +47,6 @@ def home(b):
  demo=f'''<section class="container showcase zones" id="exemples"><div class="intro-pair"><div><p class="eyebrow">L’IA au quotidien</p><h2>Du concret, <span>dès aujourd’hui.</span></h2></div>{row('/accompagnement/','Voir l’accompagnement','text-link','out')}</div>
  {demos.home_demo()}</section>'''
  clients=b.select_one('.client-section')
- clients['data-speed']='22'
  clients.h2.string="Ils ont fait appel à EDS"
  voices=b.select_one('.voices')
  sethtml(voices.h2,'Après la formation,<br> <span>leurs mots.</span>')
@@ -152,7 +151,8 @@ def shared(b,r,css,js):
   b.head.append(frag(f'<link rel="stylesheet" href="/assets/{name}.css?v=23">'))
  for file in ['site.js']+js:
   t='type="module"' if file.endswith('mjs') else 'defer'
-  b.head.append(frag(f'<script {t} src="/assets/{file}?v=23"></script>'))
+  version=24 if file=='reels.js' else 23
+  b.head.append(frag(f'<script {t} src="/assets/{file}?v={version}"></script>'))
  for a in b.select('a[href^="https://eds-formation.fr/"]'):
   a['href']=a['href'].replace('https://eds-formation.fr/','/')
  for el in b.select('a span[aria-hidden="true"]'):
@@ -187,7 +187,7 @@ def render(markup, r):
  b=B(markup,'html.parser')
  css=[];js=[]
  if not r:
-  home(b);css=['globe','home-voices','demos'];js=['reels.js','home-voices.js','essaim/player.mjs','demos.js']
+  home(b);css=['globe','home-voices','demos','clients'];js=['reels.js','home-voices.js','essaim/player.mjs','demos.js']
  elif r=='formations':
   cat(b); css=['catalogue']
  elif r.startswith('formations/'):

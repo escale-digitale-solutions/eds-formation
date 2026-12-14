@@ -1,4 +1,4 @@
-"""Small, source-backed moving bands. Repeated items are generated client-side."""
+"""Client logos and testimonials. The logo loop works without JavaScript."""
 from html import escape
 from pathlib import Path
 import json
@@ -16,18 +16,20 @@ def client_logo(client):
     if client['slug']=='jilay':
         art=f'<svg viewBox="130 225 570 225" role="img" aria-label="{alt}" xmlns="http://www.w3.org/2000/svg"><image href="{src}" width="800" height="800"/></svg>'
     else:
-        art=f'<img src="{src}" alt="{alt}" width="220" height="80" loading="lazy" decoding="async">'
+        art=f'<img src="{src}" alt="{alt}" width="220" height="80" draggable="false" decoding="async">'
     return f'<span class="client-logo-art" data-logo="{slug}">{art}</span>'
 
 def viewport(id, label, items):
-    return f'<div class="reel-window" id="{id}" tabindex="0" role="region" aria-label="{label} — défilement horizontal"><div class="reel-track"><div class="reel-group" role="list">{items}</div></div></div>'
+    # One accessible list, one group for the automatic loop and one for dragging.
+    copy=f'<div class="reel-group" data-reel-copy aria-hidden="true" inert>{items}</div>'
+    return f'<div class="reel-window" id="{id}" tabindex="0" role="region" aria-label="{label} — défilement horizontal"><div class="reel-track"><div class="reel-group" role="list">{items}</div>{copy}{copy}</div></div>'
 
 def clients_band():
     data=read_data('social-proof.json')
     clients=data.get('clients',[]) if isinstance(data,dict) else []
     if not clients:return ''
     cards=''.join(f'<div class="client-plaque" data-client="{escape(c.get("slug",""),quote=True)}" role="listitem">{client_logo(c)}<span>{escape(c["name"])}</span></div>' for c in clients)
-    return f'''<section class="client-section reel" data-reel data-speed="26" aria-labelledby="clients-heading"><div class="container client-layout"><div class="client-intro"><h2 id="clients-heading">Ils ont fait appel à EDS.</h2></div>{viewport('clients-reel','Les organisations accompagnées par EDS',cards)}</div></section>'''
+    return f'''<section class="client-section reel" data-reel aria-labelledby="clients-heading"><div class="container client-layout"><div class="client-intro"><h2 id="clients-heading">Ils ont fait appel à EDS.</h2></div>{viewport('clients-reel','Les organisations accompagnées par EDS',cards)}</div></section>'''
 
 def testimonials_band():
     reviews = read_data('social-proof.json').get('testimonials', [])
