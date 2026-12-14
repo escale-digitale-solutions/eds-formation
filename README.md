@@ -8,7 +8,7 @@ Cette branche `main` contient le site statique servi automatiquement par GitHub 
 
 Le générateur Python et ses données publiques sont conservés dans la branche `source/eds-redesign`. Exécuter `python build.py` dans cette branche, puis publier le contenu généré de `dist/` à la racine de `main`. Les modifications de `main` déclenchent le déploiement Pages existant. Ne pas publier les fichiers de travail internes.
 
-Le catalogue présente les quatre formations et la formation Jarvis sur devis. Les anciens chemins `/partenariat/` et `/parcours/` redirigent vers `/accompagnement/`. GitHub Pages ne propose pas de redirections HTTP 301 arbitraires : ces changements de page utilisent une redirection HTML immédiate et une URL canonique ; les liens restent également utilisables sans JavaScript.
+Le catalogue propose quatre formations avec leurs programmes PDF. Jarvis illustre le niveau 2 d’IA métier, sur devis. Les anciens chemins `/partenariat/` et `/parcours/` redirigent vers `/accompagnement/`. GitHub Pages ne propose pas de redirections HTTP 301 arbitraires : ces changements de page utilisent une redirection HTML immédiate et une URL canonique ; les liens restent également utilisables sans JavaScript.
 
 ## Sauvegarde
 

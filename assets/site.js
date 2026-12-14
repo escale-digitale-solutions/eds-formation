@@ -39,7 +39,7 @@
  const mail=$('.contact-route-mail');
  if(mail){
    const params=new URLSearchParams(location.search);
-   const topics=new Map([['responsable','Sensibilisation à l’IA'],['metier','Formation IA métier'],['jarvis','Formation Jarvis'],['communication','Formation IA communication'],['vibe-coding','Formation Vibe coding'],['performance','Formation Vibe coding'],['formation','Formation IA'],['automatisation','Accompagnement et automatisation']]);
+   const topics=new Map([['responsable','Sensibilisation à l’IA'],['metier','IA métier · Niveau 1'],['jarvis','IA métier · Niveau 2 (Jarvis)'],['communication','Formation IA communication'],['vibe-coding','Formation Vibe coding'],['performance','Formation Vibe coding'],['formation','Formation IA'],['automatisation','Accompagnement et automatisation']]);
    let subject=topics.get(params.get('programme'))||topics.get(params.get('besoin'));
    if(params.get('programme')==='jarvis'){
      const use=new Map([['mails','Tri des mails'],['reunions','Comptes rendus'],['devis','Relances de devis'],['outil','Compatibilité de mon outil']]).get(params.get('tache'));

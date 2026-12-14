@@ -5,16 +5,16 @@
 ## Pages de référence
 
 - [Formation IA à Issoudun & en Centre-Val de Loire | EDS](https://eds-formation.fr/): L’IA au service de votre vrai métier. Formations en entreprise, assistants métier et automatisation avec Florian Rousseau à Issoudun. Premier échange offert.
-- [Formations IA en entreprise à Issoudun · EDS](https://eds-formation.fr/formations/): Formations IA en Centre-Val de Loire avec Florian Rousseau. Sensibilisation, IA métier, communication, Vibe coding et création de votre agent Jarvis dans ChatGPT.
+- [Formations IA en entreprise à Issoudun | EDS](https://eds-formation.fr/formations/): Sensibilisation, IA métier en deux niveaux, communication et Vibe coding. Choisissez selon vos besoins et pratiquez sur des exemples de votre activité.
 - [Accompagnement IA & automatisation pour PME · EDS](https://eds-formation.fr/accompagnement/): Simplifiez les tâches répétitives avec des assistants IA et des automatisations adaptés à vos outils. Cadrage, tests et prise en main avec Florian Rousseau. Sur devis.
 - [À propos & contact · Florian Rousseau · EDS](https://eds-formation.fr/a-propos/): Faites connaissance avec Florian Rousseau et contactez EDS par email, sur LinkedIn ou via Calendly. Premier échange de 30 minutes offert.
 - [Questions fréquentes sur les formations IA · EDS](https://eds-formation.fr/faq/): Niveau requis, durée, tarifs, déplacements, suivi et protection des données : les réponses pour préparer votre formation ou accompagnement IA.
-- [Sensibilisation IA en entreprise · RGPD & AI Act | EDS](https://eds-formation.fr/formations/sensibilisation-ia/): Sensibilisez vos équipes aux usages et aux risques de l’IA : données, RGPD, AI Act et premiers prompts. Dès 2 h et 300 € HT. EDS à Issoudun.
-- [Formation IA métier & automatisations simples | EDS](https://eds-formation.fr/formations/ia-metier/): Pratiquez l’IA sur vos emails, comptes rendus et documents, avec de petites automatisations simples. 8 h, dès 600 € HT par personne. EDS à Issoudun.
-- [Formation IA communication · Image, vidéo, audio | EDS](https://eds-formation.fr/formations/ia-communication/): Découvrez et pratiquez les outils IA pour vos images, vidéos, voix et textes. Formation de 8 h adaptée à votre domaine, 600 € HT par personne.
-- [Formation Vibe coding · Codex, Claude Code & GitHub | EDS](https://eds-formation.fr/formations/vibe-coding/): Apprenez à créer avec l’IA : cadrage, Codex, Claude Code, GitHub et mise en ligne. 7 h, 990 € seul ou 1 490 € à deux. Sans expérience en programmation.
-- [Quelle formation IA choisir pour votre entreprise ? | EDS](https://eds-formation.fr/guides/choisir-formation-ia-entreprise/): Sensibilisation, usages métier, communication ou Vibe coding : comparez les objectifs, les prérequis et les formats pour choisir une formation IA utile.
-- [Formation Jarvis · Créer son agent IA dans ChatGPT | EDS](https://eds-formation.fr/jarvis/): Apprenez à configurer votre agent IA dans ChatGPT avec Florian Rousseau à Issoudun. Mails, comptes rendus et relances. Formation sur devis.
+- [Sensibilisation à l’IA · Programme de formation à Issoudun | EDS](https://eds-formation.fr/formations/sensibilisation-ia/): Donner à toute l’équipe des repères communs pour utiliser l’IA et protéger les informations sensibles.
+- [IA métier · Niveau 1 · Programme de formation à Issoudun | EDS](https://eds-formation.fr/formations/ia-metier/): Intégrer l’IA à ses méthodes de travail, du traitement de l’information aux premières automatisations.
+- [IA communication · Programme de formation à Issoudun | EDS](https://eds-formation.fr/formations/ia-communication/): Concevoir des textes, images, vidéos et contenus audio cohérents avec son identité de marque.
+- [Vibe coding · Programme de formation à Issoudun | EDS](https://eds-formation.fr/formations/vibe-coding/): Apprendre à concevoir un outil numérique avec l’IA, de la définition du besoin à la mise en ligne.
+- [Quelle formation IA choisir ? | EDS](https://eds-formation.fr/guides/choisir-formation-ia-entreprise/): Comparez les usages, les durées et les prix des formations IA EDS. Retrouvez les deux niveaux d’IA métier, de la pratique quotidienne à la création d’un agent.
+- [IA métier niveau 2 · Créer son agent avec Jarvis | EDS](https://eds-formation.fr/jarvis/): Jarvis illustre le niveau 2 de la formation IA métier. Apprenez à configurer un agent dans ChatGPT pour une tâche de votre choix.
 
 ## Contact
 
