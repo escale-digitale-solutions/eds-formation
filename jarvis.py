@@ -82,7 +82,6 @@ def movie(kind):
     play=f'<span class="j-play"><span>{triangle}</span>Voir le film <small>00:32</small></span>' if hero else f'<span>{triangle} Voir le film · 32 s</span>'
     return f'''<div class="j-movie j-{kind}">
        <video id="film-{kind}" controls playsinline webkit-playsinline preload="none" width="1600" height="900" aria-label="Une journée avec Jarvis, 32 secondes" poster="/assets/jarvis/{kind}.webp" src="/assets/jarvis/film.mp4">
-         <track kind="captions" label="Français" srclang="fr" src="/assets/jarvis/fr.vtt">
        </video>
        <button class="j-cover" type="button" data-film="0" aria-controls="film-{kind}" aria-label="{label}" hidden>
          <img width="1672" height="941" {priority} src="/assets/jarvis/{kind}.webp" alt="">
