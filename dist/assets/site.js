@@ -39,8 +39,12 @@
  const mail=$('.contact-route-mail');
  if(mail){
    const params=new URLSearchParams(location.search);
-   const topics=new Map([['responsable','Sensibilisation à l’IA'],['metier','Formation IA métier'],['communication','Formation IA communication'],['vibe-coding','Formation Vibe coding'],['performance','Formation Vibe coding'],['formation','Formation IA'],['automatisation','Accompagnement et automatisation']]);
-   const subject=topics.get(params.get('programme'))||topics.get(params.get('besoin'));
+   const topics=new Map([['responsable','Sensibilisation à l’IA'],['metier','Formation IA métier'],['jarvis','Formation Jarvis'],['communication','Formation IA communication'],['vibe-coding','Formation Vibe coding'],['performance','Formation Vibe coding'],['formation','Formation IA'],['automatisation','Accompagnement et automatisation']]);
+   let subject=topics.get(params.get('programme'))||topics.get(params.get('besoin'));
+   if(params.get('programme')==='jarvis'){
+     const use=new Map([['mails','Tri des mails'],['reunions','Comptes rendus'],['devis','Relances de devis'],['outil','Compatibilité de mon outil']]).get(params.get('tache'));
+     if(use)subject+=' · '+use;
+   }
    if(subject){
      const label=$('#request-topic');label.textContent='Votre demande · '+subject;label.hidden=false;
      mail.href+='?subject='+encodeURIComponent('Échange EDS – '+subject);
@@ -49,7 +53,7 @@
  }
  if('IntersectionObserver' in window){
    const blocks=new IntersectionObserver(all=>{all.forEach(e=>e.isIntersecting?blockers.add(e.target):blockers.delete(e.target));queue()});
-   $$('.site-footer,[data-contact-section],.course-next,.lesson-actions,.xd-demo,.lesson-lab,.support-next,.mast-actions').forEach(el=>blocks.observe(el));
+   $$('.site-footer,[data-contact-section],.course-next,.lesson-actions,.xd-demo,.lesson-lab,.j-lab,.j-hero,.j-course,.j-story,.support-next,.mast-actions').forEach(el=>blocks.observe(el));
    if(!reduced.matches){
     const show=new IntersectionObserver(all=>all.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rise');show.unobserve(e.target)}}));
     $$('[data-rise]').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)show.observe(el)});
