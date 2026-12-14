@@ -1,0 +1,48 @@
+@page{size:A4;margin:11mm 13mm 24mm}
+*{box-sizing:border-box}
+body{margin:0;color:#153338;font:10pt/1.26 'Hanken Grotesk'}
+h1,h2,h3,b,p,ol,ul,dl,dd{margin:0;padding:0}
+header,footer div{display:flex;align-items:center;justify-content:space-between}
+header img{width:102pt}
+header div{font:500 8pt/1.5 'IBM Plex Mono';text-align:right;color:var(--color);letter-spacing:.04em;text-transform:uppercase}
+header div b{font:500 9pt 'Hanken Grotesk';color:#354e53;text-transform:none;letter-spacing:0}
+h1,h2,h3{font:720 26pt/1.16 Manrope;letter-spacing:-.043em;color:#0b2b30}
+h1{margin-top:11pt}
+.intro{font-size:11pt;line-height:1.26;margin:5pt 0 10pt}
+.price{background:var(--soft);border-radius:8pt;display:grid;grid-template-columns:1.12fr 1.48fr .8fr;gap:12pt;padding:10pt 12pt;font-size:9pt}
+.price div+div{border-left:.7pt solid #19383d44;padding-left:13pt}
+.price b{display:block;color:var(--color);font-size:11pt;margin-bottom:2pt}
+.fiscal{font-size:8pt;margin:3pt 0 0}
+main{display:grid;grid-template-columns:1.95fr 1fr;gap:17pt;margin:14pt 0}
+aside{border-left:.65pt solid #d5dfdf;padding-left:14pt}
+h2{font-size:14pt;margin:0 0 6pt}
+h3{font-size:10.4pt;letter-spacing:-.02em}
+article>ul+h2{margin-top:13pt}
+li::marker{color:var(--color)}
+ul{padding-left:12pt}
+ul>li+li{margin-top:3pt}
+.sub{font-size:9.25pt;color:#305755}
+ol{list-style:none}
+.chapitres>li{padding-top:8pt;border-top:.6pt solid #d5dfdf;margin-top:8pt}
+.ordre{float:left;font:500 8.5pt/14pt 'IBM Plex Mono';width:19pt;text-align:center;border-radius:3pt;color:var(--color);background:var(--soft)}
+.chapitres h3{margin-left:24pt;min-height:15pt}
+.chapitres ul{margin-top:4pt}
+dt{font-weight:700;color:var(--color);margin-bottom:3pt}
+aside dl>div{margin-top:11pt}
+dd,.cadre{font-size:9.6pt}
+.cadre{padding:7pt;background:var(--soft);border-radius:5pt;margin-top:10pt;font-size:9pt}
+section{padding-top:9pt;border-top:.7pt solid #c4d2d1}
+section dl{display:grid;grid-template-columns:1fr 1.32fr .93fr;gap:13pt}
+section dd{font-size:9pt}
+section h2{font-size:12pt}
+footer{position:fixed;bottom:-15mm;left:0;right:0;border-top:1pt solid #0b2b30;padding-top:6pt;font-size:8pt;color:#3a5254}
+footer div{color:#0b2b30;font-size:10pt;margin-bottom:4pt}
+footer a{text-decoration:none;color:#0b2b30}
+.chapitres>li{position:relative;padding-top:7pt;margin-top:7pt}
+.ordre{float:none;position:absolute;top:7pt;left:0}
+.chapitres ul{margin-top:3pt;list-style:disc}
+main{margin:12pt 0}
+body{font-size:9.8pt;line-height:1.235}
+article>ul+h2{margin-top:10pt}
+.chapitres h3{min-height:14pt}
+section{padding-top:8pt}

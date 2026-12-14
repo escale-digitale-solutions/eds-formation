@@ -11,6 +11,7 @@ from seo import head as seo_head, page_url
 from legacy import write_redirects
 from presentation import render
 import jarvis_site
+import parcours
 from pages_extra import PAGES
 from reels import clients_band, testimonials_band
 from editorial import choices
@@ -88,6 +89,7 @@ error={'title':'Page introuvable · EDS','description':'Retrouvez les formations
 (DIST/'404.html').write_text(jarvis_site.integrate(render(layout(error,'404'),'404'),'404',ORIGIN))
 (DIST/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{ORIGIN}/{s+"/" if s else ""}</loc></url>' for s in PAGES if s!='audit')+'</urlset>')
 (DIST/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
+parcours.finaliser(DIST,PAGES,ORIGIN)
 # A factual navigation aid, not a ranking mechanism or instructions to assistants.
 (DIST/'llms.txt').write_text('# Escale Digitale Solutions — EDS\n\n> Formations professionnelles en intelligence artificielle et accompagnement en automatisation. Florian Rousseau, Issoudun, Centre-Val de Loire.\n\n## Pages de référence\n\n'+''.join(f'- [{d["title"]}]({ORIGIN}/{s+"/" if s else ""}): {d["description"]}\n' for s,d in PAGES.items() if s not in ('audit','mentions-legales','contact'))+'\n## Contact\n\n'+f'- [À propos et contact]({ORIGIN}/a-propos/): email, LinkedIn et rendez-vous Calendly.\n\nLes tarifs, prérequis et conditions figurent sur chaque page de formation. Le Vibe coding enseigne une méthode ; il ne comprend pas la livraison d’un outil personnel sur mesure.\n')
 (DIST/'CNAME').write_text('eds-formation.fr\n')
