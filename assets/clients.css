@@ -1,0 +1,36 @@
+/* Each of the three groups is exactly one loop wide, including its trailing gap. */
+#clients-reel {
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+  -webkit-mask-image: linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
+  -webkit-touch-callout: none;
+  direction: ltr;
+}
+#clients-reel .reel-group {
+  flex: none;
+  transform: translate3d(var(--drag-shift, 0%),0,0);
+}
+#clients-reel .client-plaque { flex: none }
+#clients-reel .reel-track {
+  width: -webkit-max-content;
+  width: max-content;
+  will-change: transform;
+  animation: eds-clients 26s linear infinite;
+}
+@keyframes eds-clients {
+  from { transform: translate3d(0,0,0) }
+  to { transform: translate3d(-33.3333333333%,0,0) }
+}
+@media (max-width: 760px) {
+  #clients-reel .reel-track { animation-duration: 24s }
+}
+#clients-reel[data-held] .reel-track,
+#clients-reel[data-keyboard-pause] .reel-track { animation-play-state: paused }
+#clients-reel[data-held] { cursor: grabbing }
+@media (prefers-reduced-motion: reduce) {
+  #clients-reel .reel-track { animation: none; will-change: auto }
+  #clients-reel:not([data-controls]) { overflow-x:auto; touch-action:auto }
+  #clients-reel:not([data-controls]) [data-reel-copy] { display:none }
+}
