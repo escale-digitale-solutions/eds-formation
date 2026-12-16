@@ -1,5 +1,3 @@
-const pilot = document.querySelector('meta[name="eds-jarvis-release"]')?.content === 'pilot';
-if (!pilot || location.hash === '#eds-jarvis-recette-b6ca52842a') {
 const root=document.createElement('eds-jarvis-chat');
 document.body.append(root);
 const shadow=root.attachShadow({mode:'open'});
@@ -98,7 +96,7 @@ function render(){
       if(!ready){storage.done=true;render();return}
       busy=true;send.disabled=true;edit.disabled=true;check.disabled=true;send.textContent='Envoi…';
       const data=new FormData();
-      data.set('_subject',pilot?'EDS · TEST de réception Jarvis':'EDS · Nouveau mini-diagnostic');
+      data.set('_subject','EDS · Nouveau mini-diagnostic');
       data.set('_gotcha','');
       data.set('Email',storage.a.email);
       data.set('_replyto',storage.a.email);
@@ -130,5 +128,3 @@ for(const b of shadow.querySelectorAll('[data-open]'))b.onclick=()=>{if(!dialog.
 $('#close').onclick=()=>dialog.close();
 
 dialog.addEventListener('close',()=>$('#jarvis-launcher').setAttribute('aria-expanded','false'));
-
-}
